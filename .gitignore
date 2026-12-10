@@ -1,0 +1,23 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data, checkpoints, third-party clones, and outputs
+data/
+checkpoints/
+third_party/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.pkl
+*.mp4

@@ -1,0 +1,16 @@
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+scipy>=1.11.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+einops>=0.7.0
+timm>=0.9.12
+smplx>=0.1.28
+chumpy>=0.70
+ultralytics>=8.1.0
+tqdm>=4.66.0
+# Optional / external packages installed from source:
+# pytorch3d (for 3D rendering & SO(3) rotation utilities)
+# dpvo (for Patch-64 visual odometry)
+# moge (for MoGe-2 ViT-S metric depth anchoring)
