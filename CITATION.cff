@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use TokCap in your research, please cite the paper below."
+type: software
+title: TokCap
+authors:
+  - family-names: Dong
+    given-names: Jun
+  - family-names: Hu
+    given-names: Zhongyuan
+  - family-names: Li
+    given-names: Ronghui
+  - family-names: Shu
+    given-names: Jiazhi
+  - family-names: Zhao
+    given-names: Yunqi
+  - family-names: Zhu
+    given-names: Yifei
+  - family-names: Bao
+    given-names: Linchao
+  - family-names: Kang
+    given-names: Di
+  - family-names: Komura
+    given-names: Taku
+  - family-names: Li
+    given-names: Xiu
+repository-code: https://github.com/JunDong-dev/TokCap
+url: https://jundong-dev.github.io/TokCap-project-page/
+license: MIT
+preferred-citation:
+  type: generic
+  title: "TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture"
+  authors:
+    - family-names: Dong
+      given-names: Jun
+    - family-names: Hu
+      given-names: Zhongyuan
+    - family-names: Li
+      given-names: Ronghui
+    - family-names: Shu
+      given-names: Jiazhi
+    - family-names: Zhao
+      given-names: Yunqi
+    - family-names: Zhu
+      given-names: Yifei
+    - family-names: Bao
+      given-names: Linchao
+    - family-names: Kang
+      given-names: Di
+    - family-names: Komura
+      given-names: Taku
+    - family-names: Li
+      given-names: Xiu
+  year: 2026
+  doi: 10.48550/arXiv.2612.19271
+  url: https://arxiv.org/abs/2612.19271

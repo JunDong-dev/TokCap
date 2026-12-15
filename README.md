@@ -4,7 +4,7 @@
 
 Official PyTorch inference release of **TokCap**, a streaming global monocular motion capture framework that unifies local articulation, root kinematics, and body shape behind a common discrete categorical interface — achieving **11/11 streaming SOTA** across 3DPW and EMDB at **52.11 FPS** end-to-end on an RTX 4090 (**1,350 FPS / 0.74 ms/frame** pure discrete motion core).
 
-[Paper (coming soon)](#citation) | [Project page](https://jundong-dev.github.io/TokCap-project-page/) | [Code](https://github.com/JunDong-dev/TokCap)
+[Paper (arXiv:2612.19271)](https://arxiv.org/abs/2612.19271) | [Project page](https://jundong-dev.github.io/TokCap-project-page/) | [Code](https://github.com/JunDong-dev/TokCap)
 
 ---
 
@@ -14,7 +14,7 @@ Navigation: [Release status](#open-source-release-status) | [Installation](#inst
 
 | Release | Status | Access |
 | :-- | :-- | :-- |
-| Project page and paper | ✅ Project page available / ⏳ Paper link pending | [Project page](https://jundong-dev.github.io/TokCap-project-page/) |
+| Project page and paper | ✅ Available | [Project page](https://jundong-dev.github.io/TokCap-project-page/) / [arXiv](https://arxiv.org/abs/2612.19271) |
 | Inference code | ✅ Available | [GitHub](https://github.com/JunDong-dev/TokCap) / [Single-person CLI](scripts/infer.py) / [Multi-person demo](tokcap/multiperson/tokcap_multiperson.py) |
 | Pretrained weights | ⏳ Coming soon | Pending release |
 
@@ -243,8 +243,18 @@ This work builds upon [SMPL-X](https://smpl-x.is.tue.mpg.de/), [CameraHMR](https
 
 ## Citation
 
-If you find TokCap useful in your research, please cite our paper (BibTeX entry will be updated upon publication):
+If you use TokCap in your research, please cite [our paper](https://arxiv.org/abs/2612.19271).
 
 ```bibtex
-% Coming soon
+@misc{dong2026tokcapallintokensrealtimeworldgrounded,
+  title = {TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture},
+  author = {Jun Dong and Zhongyuan Hu and Ronghui Li and Jiazhi Shu and
+    Yunqi Zhao and Yifei Zhu and Linchao Bao and Di Kang and
+    Taku Komura and Xiu Li},
+  year = {2026},
+  eprint = {2612.19271},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.19271}
+}
 ```
