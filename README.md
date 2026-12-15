@@ -1,22 +1,42 @@
+<div align="center">
+
 # TokCap
 
 ### All-in-Tokens Real-Time World-Grounded Video Motion Capture
 
-Official PyTorch inference release of **TokCap**, a streaming global monocular motion capture framework that unifies local articulation, root kinematics, and body shape behind a common discrete categorical interface — achieving **11/11 streaming SOTA** across 3DPW and EMDB at **52.11 FPS** end-to-end on an RTX 4090 (**1,350 FPS / 0.74 ms/frame** pure discrete motion core).
+Jun Dong, Zhongyuan Hu, Ronghui Li, Jiazhi Shu, Yunqi Zhao, Yifei Zhu, Linchao Bao, Di Kang, Taku Komura, Xiu Li
 
-[Paper (arXiv:2612.19271)](https://arxiv.org/abs/2612.19271) | [Project page](https://jundong-dev.github.io/TokCap-project-page/) | [Code](https://github.com/JunDong-dev/TokCap)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.19271-b31b1b.svg)](https://arxiv.org/abs/2612.19271) [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://jundong-dev.github.io/TokCap-project-page/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+<img src="assets/teaser.jpg" width="100%" alt="TokCap teaser">
 
-Navigation: [Release status](#open-source-release-status) | [Installation](#installation) | [Data & weights](#data--weights) | [Inference](#inference) | [Evaluation](#evaluation) | [Causality & latency notes](#causality--latency-notes) | [Repository layout](#repository-layout) | [Acknowledgements](#acknowledgements) | [Citation](#citation)
+</div>
 
-## Open-source release status
+**TL;DR** — TokCap turns body pose, root motion, and shape into discrete tokens and recovers world-grounded human motion from a moving monocular camera in real time: best on all 11 metrics among streaming methods on 3DPW / EMDB, at **52.11 FPS** end-to-end on an RTX 4090 (token core: 1,350 FPS).
 
-| Release | Status | Access |
-| :-- | :-- | :-- |
-| Project page and paper | ✅ Available | [Project page](https://jundong-dev.github.io/TokCap-project-page/) / [arXiv](https://arxiv.org/abs/2612.19271) |
-| Inference code | ✅ Available | [GitHub](https://github.com/JunDong-dev/TokCap) / [Single-person CLI](scripts/infer.py) / [Multi-person demo](tokcap/multiperson/tokcap_multiperson.py) |
-| Pretrained weights | ⏳ Coming soon | Pending release |
+## Method
+
+<img src="assets/method.jpg" width="100%" alt="TokCap method overview">
+
+## Results
+
+<img src="assets/exp.jpg" width="100%" alt="World-space trajectory comparison">
+
+<img src="assets/multiperson.jpg" width="100%" alt="TokCap multi-person results">
+
+| Benchmark | PA-MPJPE ↓ | MPJPE ↓ | PVE ↓ | Accel ↓ | WA-MPJPE ↓ | W-MPJPE ↓ | RTE (%) ↓ | FPS ↑ |
+| :-- | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| **3DPW** | 37.42 | 61.89 | 73.41 | 6.25 | — | — | — | 52.11 |
+| **EMDB-1** | 45.37 | 73.11 | — | 5.01 | — | — | — | 52.11 |
+| **EMDB-2** | — | — | — | — | 84.22 | 226.96 | 1.71 | 52.11 |
+
+<sub>Test76, RTX 4090, `B=68, H=12, R=3`. Errors in mm, Accel in m/s².</sub>
+
+## Release
+
+- [x] Paper & [project page](https://jundong-dev.github.io/TokCap-project-page/)
+- [x] Inference code ([single-person](scripts/infer.py), [multi-person](tokcap/multiperson/tokcap_multiperson.py))
+- [ ] Pretrained weights
 
 ## Installation
 
@@ -77,6 +97,8 @@ Both single-person (`scripts/infer.py`) and multi-person (`tokcap/multiperson/to
 | **MoGe-2 ViT-S** (`Ruicheng/moge-2-vits-normal`) | 1.5 Hz metric depth anchoring & causal torso height scale | [Hugging Face](https://huggingface.co/Ruicheng/moge-2-vits-normal) |
 | **YOLOv8x** (`yolov8x.pt`) & **ViTPose-H** (`vitpose-h-multi-coco.pth`) | Person detection/tracking & 2D keypoints (multi-person demo & EMDB 6-DoF PnP) | [Ultralytics](https://github.com/ultralytics/ultralytics) / [GVHMR](https://github.com/zju3dv/GVHMR) |
 | **TokCap Checkpoints** (Tokenizer, Stage 1, Stage 2) | Pretrained discrete motion core | Download links pending |
+
+<details><summary><b>Environment variables & preprocessing</b> (click to expand)</summary>
 
 ### Environment configuration
 
@@ -152,6 +174,8 @@ python tokcap/geometry/tokcap_metric_vo.py --gpu 0 --upsample-mode chunk_interp 
 # Then point TOKCAP_VO_EMDB_DIR to outputs/vo/metric_dpvo_s2_tightrect_chunk_interp_b68 if using chunk_interp.
 ```
 
+</details>
+
 ## Inference
 
 ### Single-person chunked streaming inference (`B=68, H=12, R=3`)
@@ -198,22 +222,17 @@ python scripts/evaluate.py \
   --device cuda:0
 ```
 
-Headline paper results on Test76 (RTX 4090, `B=68, H=12, R=3`):
-
-| Benchmark | PA-MPJPE (mm) ↓ | MPJPE (mm) ↓ | PVE (mm) ↓ | Accel (m/s^2) ↓ | WA-MPJPE (mm) ↓ | W-MPJPE (mm) ↓ | RTE (%) ↓ | FPS ↑ |
-| :-- | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| **3DPW** | **37.42** | **61.89** | **73.41** | **6.25** | — | — | — | **52.11** |
-| **EMDB-1** | **45.37** | **73.11** | — | **5.01** | — | — | — | **52.11** |
-| **EMDB-2** | — | — | — | — | **84.22** | **226.96** | **1.71** | **52.11** |
-
-
 ## Repository layout
+
+<details><summary>Show file tree</summary>
 
 ```text
 .gitignore
+CITATION.cff
 LICENSE
 README.md
 requirements.txt
+assets/                           README figures (from the paper)
 scripts/
 ├── prepare_priors.py             Export frozen CameraHMR prior heads from official checkpoints
 ├── preprocess.py                 Batched BF16 SDPA CameraHMR & 1.5 Hz MoGe-2 extraction
@@ -236,6 +255,8 @@ tokcap/
     ├── tokcap_multiperson.py     Multi-person streaming inference (same TokCap V4a + CameraHMR weights)
     └── render_multiperson.py     3-panel H.264 & keyframe visualization renderer
 ```
+
+</details>
 
 ## Acknowledgements
 
