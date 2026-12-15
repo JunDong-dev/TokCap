@@ -14,25 +14,6 @@ Jun Dong, Zhongyuan Hu, Ronghui Li, Jiazhi Shu, Yunqi Zhao, Yifei Zhu, Linchao B
 
 **TL;DR** — TokCap turns body pose, root motion, and shape into discrete tokens and recovers world-grounded human motion from a moving monocular camera in real time: best on all 11 metrics among streaming methods on 3DPW / EMDB, at **52.11 FPS** end-to-end on an RTX 4090 (token core: 1,350 FPS).
 
-## Results
-
-Streaming local and global reconstruction on 3DPW and EMDB. **Bold** / <u>underline</u>: best / second-best among streaming methods.
-
-<table>
-<tr><th rowspan="2">Method</th><th colspan="4">3DPW</th><th colspan="3">EMDB-1</th><th colspan="3">EMDB-2</th><th colspan="2">Throughput</th></tr>
-<tr><th>PA ↓</th><th>MPJPE ↓</th><th>PVE ↓</th><th>Accel ↓</th><th>PA ↓</th><th>MPJPE ↓</th><th>Accel ↓</th><th>WA ↓</th><th>W ↓</th><th>RTE ↓</th><th>FPS ↑</th><th>GPU</th></tr>
-<tr><td>TRACE</td><td>50.9</td><td>79.1</td><td>95.4</td><td>28.6</td><td>70.9</td><td>109.9</td><td>25.5</td><td>529.0</td><td>1702.3</td><td>17.7</td><td><u>24.6</u></td><td>4090</td></tr>
-<tr><td>JOSH3R</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>220.0</td><td>661.7</td><td>13.1</td><td>15.4</td><td>4090</td></tr>
-<tr><td>Human3R (ViT-S/672)</td><td>48.5</td><td>83.1</td><td>96.7</td><td>—</td><td>54.1</td><td>82.9</td><td>—</td><td>113.6</td><td>291.7</td><td>2.2</td><td>~15</td><td>A100</td></tr>
-<tr><td>Human3R (ViT-L/896)</td><td>44.1</td><td>71.2</td><td>84.9</td><td>—</td><td>48.5</td><td><u>73.9</u></td><td>—</td><td>112.2</td><td>267.9</td><td>2.2</td><td>4.8</td><td>4090</td></tr>
-<tr><td>UniCon3R (ViT-L/896)</td><td>—</td><td>72.5</td><td>86.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>113.7</td><td>285.6</td><td>2.3</td><td>2.40</td><td>A5000</td></tr>
-<tr><td>OnlineHMR</td><td><u>43.7</u></td><td><u>69.9</u></td><td><u>83.7</u></td><td><u>6.4</u></td><td><u>46.0</u></td><td>74.0</td><td><u>9.0</u></td><td><u>93.5</u></td><td>310.4</td><td>2.2</td><td>3.3</td><td>4090</td></tr>
-<tr><td>MoVelo</td><td>43.9</td><td>70.5</td><td>84.4</td><td>—</td><td>51.4</td><td>76.4</td><td>—</td><td>107.7</td><td><u>257.9</u></td><td><u>2.1</u></td><td>4.6</td><td>4090</td></tr>
-<tr><td><b>TokCap (Ours)</b></td><td><b>37.42</b></td><td><b>61.89</b></td><td><b>73.41</b></td><td><b>6.25</b></td><td><b>45.37</b></td><td><b>73.11</b></td><td><b>5.01</b></td><td><b>84.22</b></td><td><b>226.96</b></td><td><b>1.71</b></td><td><b>52.11</b></td><td>4090</td></tr>
-</table>
-
-<sub>Errors in mm, Accel in m/s², RTE in %. TokCap: Test76, `B=68, H=12, R=3`.</sub>
-
 ## Release
 
 - [x] Paper & [project page](https://jundong-dev.github.io/TokCap-project-page/)
@@ -222,6 +203,25 @@ python scripts/evaluate.py \
   --output-dir outputs/evaluation/test \
   --device cuda:0
 ```
+
+## Results
+
+Streaming local and global reconstruction on 3DPW and EMDB. **Bold** / <u>underline</u>: best / second-best among streaming methods.
+
+<table>
+<tr><th rowspan="2">Method</th><th colspan="4">3DPW</th><th colspan="3">EMDB-1</th><th colspan="3">EMDB-2</th><th colspan="2">Throughput</th></tr>
+<tr><th>PA ↓</th><th>MPJPE ↓</th><th>PVE ↓</th><th>Accel ↓</th><th>PA ↓</th><th>MPJPE ↓</th><th>Accel ↓</th><th>WA ↓</th><th>W ↓</th><th>RTE ↓</th><th>FPS ↑</th><th>GPU</th></tr>
+<tr><td>TRACE</td><td>50.9</td><td>79.1</td><td>95.4</td><td>28.6</td><td>70.9</td><td>109.9</td><td>25.5</td><td>529.0</td><td>1702.3</td><td>17.7</td><td><u>24.6</u></td><td>4090</td></tr>
+<tr><td>JOSH3R</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>220.0</td><td>661.7</td><td>13.1</td><td>15.4</td><td>4090</td></tr>
+<tr><td>Human3R (ViT-S/672)</td><td>48.5</td><td>83.1</td><td>96.7</td><td>—</td><td>54.1</td><td>82.9</td><td>—</td><td>113.6</td><td>291.7</td><td>2.2</td><td>~15</td><td>A100</td></tr>
+<tr><td>Human3R (ViT-L/896)</td><td>44.1</td><td>71.2</td><td>84.9</td><td>—</td><td>48.5</td><td><u>73.9</u></td><td>—</td><td>112.2</td><td>267.9</td><td>2.2</td><td>4.8</td><td>4090</td></tr>
+<tr><td>UniCon3R (ViT-L/896)</td><td>—</td><td>72.5</td><td>86.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>113.7</td><td>285.6</td><td>2.3</td><td>2.40</td><td>A5000</td></tr>
+<tr><td>OnlineHMR</td><td><u>43.7</u></td><td><u>69.9</u></td><td><u>83.7</u></td><td><u>6.4</u></td><td><u>46.0</u></td><td>74.0</td><td><u>9.0</u></td><td><u>93.5</u></td><td>310.4</td><td>2.2</td><td>3.3</td><td>4090</td></tr>
+<tr><td>MoVelo</td><td>43.9</td><td>70.5</td><td>84.4</td><td>—</td><td>51.4</td><td>76.4</td><td>—</td><td>107.7</td><td><u>257.9</u></td><td><u>2.1</u></td><td>4.6</td><td>4090</td></tr>
+<tr><td><b>TokCap (Ours)</b></td><td><b>37.42</b></td><td><b>61.89</b></td><td><b>73.41</b></td><td><b>6.25</b></td><td><b>45.37</b></td><td><b>73.11</b></td><td><b>5.01</b></td><td><b>84.22</b></td><td><b>226.96</b></td><td><b>1.71</b></td><td><b>52.11</b></td><td>4090</td></tr>
+</table>
+
+<sub>Errors in mm, Accel in m/s², RTE in %. TokCap: Test76, `B=68, H=12, R=3`.</sub>
 
 ## Repository layout
 
