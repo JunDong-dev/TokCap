@@ -220,8 +220,21 @@ def causal_6dof_pnp(j24_c, pcliff, kpt_ray, lam_w=0.12, lam_xy=0.05, lam_z=0.30,
     return torch.from_numpy(out).float()
 
 
-def calibrate_causal_foot_contact(j24c, extR, extC, mode="1C", gamma=0.985, damp=0.35):
-    """Strictly causal foot-contact camera scale calibration (1C)."""
+def calibrate_causal_foot_contact(
+    j24c, extR, extC,
+    mode="1C",
+    gamma=0.99,
+    damp=0.15,
+    cos_thr=0.60,
+    df_min=0.004,
+    loc_thr=0.005,
+    f_vel_scale=0.040,
+    f_vel_damp=0.025,
+    s_min=0.40,
+    s_max=2.20,
+    max_dc_damp=0.08,
+):
+    """Strictly causal gait-gated foot-contact camera scale calibration (Smart 1C)."""
     n = len(j24c)
     if n < 2:
         return torch.einsum("tij,tkj->tki", extR, j24c) + extC[:, None]
@@ -234,6 +247,7 @@ def calibrate_causal_foot_contact(j24c, extR, extC, mode="1C", gamma=0.985, damp
 
     foot_idx = [7, 8, 10, 11]
     j_rot = torch.einsum("tij,tkj->tki", extR_f, j24c_f)
+    f_loc = j_rot[:, foot_idx, :] - j_rot[:, 0:1, :]
 
     s_ema = 1.0
     C_cal = torch.zeros_like(extC_f)
@@ -243,18 +257,37 @@ def calibrate_causal_foot_contact(j24c, extR, extC, mode="1C", gamma=0.985, damp
         dc = dC_raw[t]
         dc_norm = float(dc.norm())
         df_rot = j_rot[t, foot_idx] - j_rot[t - 1, foot_idx]
+        df_loc = f_loc[t] - f_loc[t - 1]
         pred_f_vel = (df_rot + s_ema * dc[None]).norm(dim=-1)
         best_f = int(pred_f_vel.argmin())
         f_vel = float(pred_f_vel[best_f])
-        if dc_norm > 0.008 and f_vel < 0.040:
-            s_inst = float(-(df_rot[best_f] * dc).sum() / (dc.square().sum() + 1e-8))
-            if 0.35 <= s_inst <= 2.50:
+
+        df_b = df_rot[best_f]
+        df_norm = float(df_b.norm())
+        loc_norm = float(df_loc[best_f].norm())
+        cos_anti = (
+            float(-(df_b * dc).sum() / (df_norm * dc_norm + 1e-8))
+            if (df_norm > 1e-6 and dc_norm > 1e-6)
+            else -1.0
+        )
+
+        is_planted_moving = (
+            dc_norm > 0.008
+            and df_norm > df_min
+            and cos_anti > cos_thr
+            and loc_norm > loc_thr
+        )
+
+        if is_planted_moving and f_vel < f_vel_scale:
+            s_inst = float(-(df_b * dc).sum() / (dc.square().sum() + 1e-8))
+            if s_min <= s_inst <= s_max:
                 s_ema = gamma * s_ema + (1.0 - gamma) * s_inst
 
         step_c = s_ema * dc
-        if mode == "1C" and f_vel < 0.025:
-            f_slip = df_rot[best_f] + step_c
-            step_c = step_c - damp * f_slip
+        if mode == "1C" and damp > 0.0 and f_vel < f_vel_damp and dc_norm < max_dc_damp:
+            if dc_norm <= 0.008 or is_planted_moving:
+                f_slip = df_b + step_c
+                step_c = step_c - damp * f_slip
 
         C_cal[t] = C_cal[t - 1] + step_c
 

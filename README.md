@@ -218,7 +218,7 @@ Streaming local and global reconstruction on 3DPW and EMDB. **Bold** / <u>underl
 <tr><td>UniCon3R (ViT-L/896)</td><td>—</td><td>72.5</td><td>86.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>113.7</td><td>285.6</td><td>2.3</td><td>2.40</td><td>A5000</td></tr>
 <tr><td>OnlineHMR</td><td><u>43.7</u></td><td><u>69.9</u></td><td><u>83.7</u></td><td><u>6.4</u></td><td><u>46.0</u></td><td>74.0</td><td><u>9.0</u></td><td><u>93.5</u></td><td>310.4</td><td>2.2</td><td>3.3</td><td>4090</td></tr>
 <tr><td>MoVelo</td><td>43.9</td><td>70.5</td><td>84.4</td><td>—</td><td>51.4</td><td>76.4</td><td>—</td><td>107.7</td><td><u>257.9</u></td><td><u>2.1</u></td><td>4.6</td><td>4090</td></tr>
-<tr><td><b>TokCap (Ours)</b></td><td><b>37.42</b></td><td><b>61.89</b></td><td><b>73.41</b></td><td><b>6.25</b></td><td><b>45.37</b></td><td><b>73.11</b></td><td><b>5.01</b></td><td><b>84.22</b></td><td><b>226.96</b></td><td><b>1.71</b></td><td><b>52.11</b></td><td>4090</td></tr>
+<tr><td><b>TokCap (Ours)</b></td><td><b>37.42</b></td><td><b>61.89</b></td><td><b>73.41</b></td><td><b>6.25</b></td><td><b>45.37</b></td><td><b>73.11</b></td><td><b>5.01</b></td><td><b>79.87</b></td><td><b>217.51</b></td><td><b>1.46</b></td><td><b>52.11</b></td><td>4090</td></tr>
 </table>
 
 <sub>Errors in mm, Accel in m/s², RTE in %. TokCap: Test76, `B=68, H=12, R=3`.</sub>
@@ -250,7 +250,7 @@ tokcap/
 │   ├── tokcap_kinematics.py      TokCapJointFK (SMPL-X 22-joint forward kinematics)
 │   └── camerahmr_frontend.py     CameraHMRFrontend (batched BF16 SDPA ViT-H wrapper)
 ├── geometry/
-│   ├── tokcap_world.py           Causal 6-DoF PnP, 1C calibration, root EMA, token commitment
+│   ├── tokcap_world.py           Causal 6-DoF PnP, gait-gated 1C calibration, root EMA, token commitment
 │   └── tokcap_metric_vo.py       15 Hz Stride-2 DPVO-P64 + 1.5 Hz MoGe-2 VO
 └── multiperson/
     ├── tokcap_multiperson.py     Multi-person streaming inference (same TokCap V4a + CameraHMR weights)

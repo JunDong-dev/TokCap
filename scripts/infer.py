@@ -3,7 +3,7 @@
 
 Runs strictly discrete TokCap Stage 1 + Stage 2 inference with causal root EMA,
 causal running-mean shape (plus 1.5 Hz MoGe-2 torso height anchoring on EMDB),
-causal 6-DoF image-plane alignment, and causal foot-contact world calibration.
+causal 6-DoF image-plane alignment, and gait-gated causal foot-contact world calibration.
 """
 import argparse
 import json
@@ -354,7 +354,7 @@ def main():
             save_obj["j14_c"] = torch.einsum("jk,tkd->tjd", reg14_cpu, vpc).half()
             save_obj["v3d_c"] = vpc.half()
         else:
-            jpw = calibrate_causal_foot_contact(jpc, voR, voC, mode="1C", gamma=0.985, damp=0.35)
+            jpw = calibrate_causal_foot_contact(jpc, voR, voC)
             C_cal = jpw[:, 0] - torch.einsum("tij,tj->ti", voR, jpc[:, 0])
             save_obj["j24_w"] = jpw.float()
             save_obj["R_c2w"] = voR.float()
